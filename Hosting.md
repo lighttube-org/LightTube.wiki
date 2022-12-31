@@ -1,0 +1,74 @@
+LightTube is designed to be hosted using Docker Compose. If you wish to host it without compose, or without Docker at all however, just setting the correct environment variables should work fine.
+
+# Docker Compose.yml file
+
+```yml
+version: '3.7'
+
+services:
+  lighttube:
+    image: kuylar/lighttube:latest
+    restart: unless-stopped
+    depends_on:
+      - database
+    ports:
+      # Replace 7134 with whichever port you want to connect from
+      - 127.0.0.1:7134:80 
+    environment:
+      # (Required) MongoDB Database Connection String
+      - LIGHTTUBE_MONGODB_CONNSTR=mongodb://lighttube:lighttube@database:27017/
+      # (Optional) MongoDB Database
+      - LIGHTTUBE_MONGODB_DATABASE=lighttube
+      
+      # (Optional) This is the text that will be shown on the home page
+      # Default: Search something to get started!
+      - LIGHTTUBE_MOTD=Search something to get started!
+      
+      # (Optional) Amount of video player data to hold in the cache
+      # Default: 50
+      - LIGHTTUBE_CACHE_SIZE=50
+      
+      # (Optional) Default theme for the interface. Either "light" or "dark"
+      # Default: light
+      - LIGHTTUBE_DEFAULT_THEME=light
+      
+      # (Optional) Default content language (only effects video title/descriptions,
+      # "### views"/"### subscribers"/"Published # days ago" text on search results etc.)
+      # WARNING: An invalid value may cause LightTube to not work. Make sure you put in a 
+      #          valid language ID
+      # Default: en
+      - LIGHTTUBE_DEFAULT_CONTENT_LANGUAGE=en
+      # (Optional) Default content region (only effects the browse screen. search results
+      # and recommendations still use the region that the server connects YouTube from)
+      # WARNING: An invalid value may cause LightTube to not work. Make sure you put in a 
+      #          valid region ID
+      # Default: US
+      - LIGHTTUBE_DEFAULT_CONTENT_REGION=US
+      
+      # (Optional) Authentication for age-gated videos
+      # Follow the following wiki page to get the required values
+      # https://github.com/kuylar/InnerTube/wiki/Authorization
+      # Only use one of the following (OAuth2 is recommended):
+      # OAuth2 based auth ========
+      - LIGHTTUBE_AUTH_TYPE=oauth2
+      - LIGHTTUBE_AUTH_REFRESH_TOKEN=
+      # Cookie based auth ========
+      - LIGHTTUBE_AUTH_TYPE=cookie
+      - LIGHTTUBE_AUTH_SAPISID=
+      - LIGHTTUBE_AUTH_PSID=
+      # ==========================
+
+  database:
+    image: mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: lighttube
+      MONGO_INITDB_ROOT_PASSWORD: lighttube
+    # Recommended: Put the MongoDB files somewhere in your local drive
+    # so you can copy them to somewhere else if you ever need to
+    volumes:
+      - ./mongo:/data/db
+```
+
+# HTTPS
+
