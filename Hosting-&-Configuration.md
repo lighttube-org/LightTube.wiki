@@ -32,6 +32,16 @@ services:
       # Default: light
       - LIGHTTUBE_DEFAULT_THEME=light
       
+      # (Optional) Disable new users from signing up
+      # Default: false
+      - LIGHTTUBE_DISABLE_REGISTRATION=false
+      
+      # (Optional) Disable the video proxy
+      # Enable this if you don't want videos to be proxied over LightTube
+      # This will also disable HLS/DASH playback on browsers
+      # Default: false
+      - LIGHTTUBE_DISABLE_PROXY=false
+      
       # (Optional) Default content language (only effects video title/descriptions,
       # "### views"/"### subscribers"/"Published # days ago" text on search results etc.)
       # WARNING: An invalid value may cause LightTube to not work. Make sure you put in a 
@@ -69,6 +79,4 @@ services:
     volumes:
       - ./mongo:/data/db
 ```
-
-# HTTPS
 
