@@ -41,6 +41,11 @@ services:
       # This will also disable HLS/DASH playback on browsers
       # Default: false
       - LIGHTTUBE_DISABLE_PROXY=false
+
+      # (Optional) Enable video proxy for 3rd party apps
+      # Apps may or may not choose to follow this setting
+      # Default: false
+      - LIGHTTUBE_ENABLE_THIRD_PARTY_PROXY=true
       
       # (Optional) Default content language (only effects video title/descriptions,
       # "### views"/"### subscribers"/"Published # days ago" text on search results etc.)
