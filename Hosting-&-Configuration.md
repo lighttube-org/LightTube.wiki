@@ -20,17 +20,31 @@ services:
       # (Optional) MongoDB Database
       - LIGHTTUBE_MONGODB_DATABASE=lighttube
       
-      # (Optional) This is the text that will be shown on the home page
-      # Default: Search something to get started!
-      - LIGHTTUBE_MOTD=Search something to get started!
+      # (Optional) These will be the texts shown in the home page,
+      # chosen randomly from an array
+      # Must be a JSON array
+      # Default: ["Search something to get started!"]
+      - LIGHTTUBE_MOTD=["Search something to get started!"]
+      
+      # (Optional) This is a dismissable message shown on top of
+      # all pages
+      # - LIGHTTUBE_ALERT=
       
       # (Optional) Amount of video player data to hold in the cache
       # Default: 50
       - LIGHTTUBE_CACHE_SIZE=50
       
-      # (Optional) Default theme for the interface. Either "light" or "dark"
-      # Default: light
-      - LIGHTTUBE_DEFAULT_THEME=light
+      # (Optional) Default theme for the interface. Either "light", "dark" or "auto"
+      # Default: auto
+      - LIGHTTUBE_DEFAULT_THEME=auto
+      
+      # (Optional) Disable the video API used for third party apps
+      # Default: false
+      - LIGHTTUBE_DISABLE_API=false
+      
+      # (Optional) Disable the OAuth API used for third party apps
+      # Default: false
+      - LIGHTTUBE_DISABLE_OAUTH=false
       
       # (Optional) Disable new users from signing up
       # Default: false
@@ -44,7 +58,7 @@ services:
 
       # (Optional) Enable video proxy for 3rd party apps
       # Apps may or may not choose to follow this setting
-      # Default: false
+      # Default: true
       - LIGHTTUBE_ENABLE_THIRD_PARTY_PROXY=true
       
       # (Optional) Default content language (only effects video title/descriptions,
@@ -63,15 +77,8 @@ services:
       # (Optional) Authentication for age-gated videos
       # Follow the following wiki page to get the required values
       # https://github.com/kuylar/InnerTube/wiki/Authorization
-      # Only use one of the following (OAuth2 is recommended):
-      # OAuth2 based auth ========
-      - LIGHTTUBE_AUTH_TYPE=oauth2
-      - LIGHTTUBE_AUTH_REFRESH_TOKEN=
-      # Cookie based auth ========
-      - LIGHTTUBE_AUTH_TYPE=cookie
-      - LIGHTTUBE_AUTH_SAPISID=
-      - LIGHTTUBE_AUTH_PSID=
-      # ==========================
+      - LIGHTTUBE_AUTH_TYPE=oauth2     # Required
+      - LIGHTTUBE_AUTH_REFRESH_TOKEN=  # Your refresh token. Should start with "1//"
 
   database:
     image: mongo
